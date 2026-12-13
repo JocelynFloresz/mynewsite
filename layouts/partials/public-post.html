@@ -1,0 +1,5 @@
+{{- $page := site.GetPage . -}}
+{{- if not (and $page (in site.RegularPages $page) (in site.Params.mainSections $page.Section) (partial "discoverable.html" $page)) -}}
+  {{- errorf "引用的文章未公开或已排除：%s" . -}}
+{{- end -}}
+{{- return $page -}}

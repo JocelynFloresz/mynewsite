@@ -1,0 +1,9 @@
+[[passages]]
+page = "/smart-logistics/wms-to-actuators-boundaries"
+fragment = "五命令接受不等于执行完成"
+question = "收到搬运指令的受理回执，就能确认库存吗？"
+
+[[passages]]
+page = "/ai/harness-engineering"
+fragment = "三harness-engineering-的五大支柱"
+question = "Harness Engineering 的五大支柱是什么？"

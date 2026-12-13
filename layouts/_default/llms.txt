@@ -1,0 +1,23 @@
+{{- $author := site.Params.author -}}
+# {{ .Title }}
+
+> {{ $author.name }}，{{ $author.headline }}，{{ $author.bio }}
+
+## {{ i18n "discovery.profile" }}
+
+- [{{ $author.name }}]({{ (site.GetPage "/intro").Permalink }}) — {{ $author.introduction }}
+
+## {{ i18n "discovery.selections" }}
+{{ range partial "featured.html" . }}
+- [{{ .page.Title }}]({{ .url }}) — {{ .question }} {{ partial "excerpt.html" .page }}
+{{- end }}
+
+## {{ i18n "discovery.topics" }}
+{{ range site.Params.mainSections }}
+{{- with site.GetPage . }}
+{{- if partial "discoverable.html" . }}
+- [{{ .Title }}]({{ .Permalink }}) — {{ partial "excerpt.html" . }}
+{{- end }}
+{{- end }}
+{{- end }}
+- [{{ i18n "discovery.articles" }}]({{ "sitemap.xml" | absURL }})

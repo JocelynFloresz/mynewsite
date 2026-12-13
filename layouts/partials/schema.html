@@ -1,0 +1,30 @@
+{{- if and (ne .Kind "404") (partial "discoverable.html" .) -}}
+  {{- $type := partial "page-type.html" . -}}
+  {{- $person := partialCached "person.html" site -}}
+  {{- $page := dict "@context" "https://schema.org" "@type" $type
+    "name" .Title "url" .Permalink "inLanguage" site.Language.Locale
+    "description" (partial "excerpt.html" .) -}}
+  {{- if eq $type "WebSite" -}}
+    {{- $page = merge $page (dict "publisher" $person) -}}
+  {{- else if eq $type "ProfilePage" -}}
+    {{- $page = merge $page (dict "mainEntity" $person) -}}
+  {{- else if eq $type "BlogPosting" -}}
+    {{- $page = merge $page (dict "author" $person "headline" .Title
+      "articleSection" .CurrentSection.Title "mainEntityOfPage" .Permalink
+      "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")) -}}
+    {{- if .Lastmod.After .PublishDate -}}
+      {{- $page = merge $page (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $graph := slice $page -}}
+  {{- if and site.Params.enableStructuredBreadcrumbs (not .IsHome) -}}
+    {{- $trail := slice -}}
+    {{- range .Ancestors.Reverse | append . -}}
+      {{- $trail = $trail | append (dict "@type" "ListItem" "name" .Title
+        "position" (add 1 (len $trail)) "item" .Permalink) -}}
+    {{- end -}}
+    {{- $graph = $graph | append (dict "@context" "https://schema.org"
+      "@type" "BreadcrumbList" "itemListElement" $trail) -}}
+  {{- end -}}
+  <script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{- end -}}

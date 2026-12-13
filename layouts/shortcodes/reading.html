@@ -1,0 +1,3 @@
+{{- with partial "public-post.html" (.Get 0) -}}
+  <a href="{{ .RelPermalink }}">{{ $.Get 1 }}</a>
+{{- end -}}

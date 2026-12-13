@@ -1,0 +1,30 @@
+{{- $pages := .Pages -}}
+{{- if .IsHome -}}
+  {{- $pages = site.RegularPages -}}
+{{- else if .IsSection -}}
+  {{- $pages = .RegularPages -}}
+{{- end -}}
+{{- $format := "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Title }}{{ if not .IsHome }} · {{ site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ partial "excerpt.html" . | transform.XMLEscape | safeHTML }}</description>
+    <language>{{ site.Language.Locale }}</language>
+    {{ with .OutputFormats.Get "RSS" }}
+      <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />
+    {{ end }}
+    {{ range $pages }}
+      {{ if partial "discoverable.html" . }}
+        <item>
+          <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
+          <link>{{ .Permalink }}</link>
+          <guid>{{ .Permalink }}</guid>
+          {{ with .PublishDate }}<pubDate>{{ .Format $format }}</pubDate>{{ end }}
+          <description>{{ partial "excerpt.html" . | transform.XMLEscape | safeHTML }}</description>
+        </item>
+      {{ end }}
+    {{ end }}
+  </channel>
+</rss>

@@ -1,0 +1,9 @@
+{{- $author := site.Params.author -}}
+{{- $profile := (site.GetPage "/intro").Permalink -}}
+{{- $accounts := slice -}}
+{{- range $author.links -}}
+  {{- with .github }}{{ $accounts = $accounts | append . }}{{ end -}}
+{{- end -}}
+{{- return (dict "@type" "Person" "@id" (print $profile "#person") "url" $profile
+  "name" $author.chineseName "alternateName" $author.englishName
+  "jobTitle" $author.jobTitle "sameAs" $accounts) -}}

@@ -1,0 +1,19 @@
+{{- $index := slice -}}
+{{- range site.Pages -}}
+  {{- if partial "discoverable.html" . -}}
+    {{- $section := site.GetPage "section" .Section -}}
+    {{- $entry := dict
+      "title" (.Title | emojify)
+      "section" ($section.Title | emojify)
+      "summary" (partial "excerpt.html" .)
+      "content" .Plain
+      "permalink" .RelPermalink
+      "externalUrl" .Params.externalUrl
+      "type" .Type -}}
+    {{- with .Date -}}
+      {{- $entry = merge $entry (dict "date" (. | time.Format site.Params.dateFormat)) -}}
+    {{- end -}}
+    {{- $index = $index | append $entry -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

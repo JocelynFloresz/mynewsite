@@ -1,0 +1,11 @@
+{{- $type := "WebPage" -}}
+{{- if .IsHome -}}
+  {{- $type = "WebSite" -}}
+{{- else if eq . (site.GetPage "/intro") -}}
+  {{- $type = "ProfilePage" -}}
+{{- else if not .IsPage -}}
+  {{- $type = "CollectionPage" -}}
+{{- else if and .IsPage (in site.Params.mainSections .Section) (partial "discoverable.html" .) -}}
+  {{- $type = "BlogPosting" -}}
+{{- end -}}
+{{- return $type -}}

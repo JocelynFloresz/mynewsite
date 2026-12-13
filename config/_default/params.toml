@@ -38,7 +38,7 @@ hotlinkFeatureImage = false
 fingerprintAlgorithm = "sha512" # Valid values are "sha512" (default), "sha384", "sha256"
 
 giteaDefaultServer = "https://git.fsfe.org"
-forgejoDefaultServer = "https://v11.next.forgejo.org"
+forgejoDefaultServer = "https://codeberg.org"
 
 [header]
   layout = "fixed" # valid options: basic, fixed, fixed-fill, fixed-gradient, fixed-fill-blur
@@ -86,9 +86,10 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   showReadingTime = true
   showTableOfContents = true
   # showRelatedContent = false
-  # relatedContentLimit = 3
-  showTaxonomies = true # use showTaxonomies OR showCategoryOnly, not both
-  showCategoryOnly = false # use showTaxonomies OR showCategoryOnly, not both
+  relatedContentLimit = 3
+  showTaxonomies = true
+  showCategories = true
+  showTags = true
   showAuthorsBadges = false
   showWordCount = true
   # sharingLinks = [ "linkedin", "twitter", "bluesky", "mastodon", "reddit", "pinterest", "facebook", "email", "whatsapp", "telegram", "line"]

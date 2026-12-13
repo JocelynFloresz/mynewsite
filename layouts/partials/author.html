@@ -1,0 +1,17 @@
+{{- $author := site.Params.author -}}
+<div class="flex author">
+  {{ with resources.Get $author.image }}
+    {{ $portrait := .Fill "192x192 Center" }}
+    <img class="!mt-0 !mb-0 h-24 w-24 rounded-full me-4" width="96" height="96"
+      alt="{{ $author.name }}" src="{{ $portrait.RelPermalink }}" data-zoom-src="{{ .RelPermalink }}">
+  {{ end }}
+  <div class="place-self-center">
+    <div class="text-[0.6rem] uppercase leading-3 text-neutral-500 dark:text-neutral-400">
+      {{ i18n "author.byline_title" }}
+    </div>
+    <a class="font-semibold leading-6 text-neutral-800 dark:text-neutral-300 hover:underline"
+       href="{{ (site.GetPage "/intro").RelPermalink }}" rel="author">{{ $author.name }}</a>
+    <div class="text-sm text-neutral-700 dark:text-neutral-400">{{ $author.headline }}，{{ $author.bio }}</div>
+    <div class="text-2xl sm:text-lg">{{ partialCached "author-links.html" . }}</div>
+  </div>
+</div>

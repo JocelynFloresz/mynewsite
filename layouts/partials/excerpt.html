@@ -1,0 +1,10 @@
+{{- $text := .Params.summary | default "" | strings.TrimSpace -}}
+{{- $text = $text | default (strings.TrimSpace .Description) -}}
+{{- if not $text -}}
+  {{- if in (slice "taxonomy" "term") .Kind -}}
+    {{- $text = i18n (print "discovery." .Kind) . -}}
+  {{- else -}}
+    {{- $text = .Plain | replaceRE "\\s+" " " | strings.TrimSpace | truncate 150 -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($text | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace) -}}

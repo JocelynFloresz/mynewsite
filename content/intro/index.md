@@ -1,35 +1,27 @@
 ---
-title: "About"
-description: "Java Backend Developer & System Thinker"
+title: "阴奕辰（Ethan Yin）"
+seoTitle: "关于作者"
+description: "阴奕辰（Ethan Yin），自动化立库系统公司 CTO，负责技术中心，统筹机械、电气与软件研发。曾从事 Java 后端开发，关注仓储控制与 AI 工程。"
 date: 2026-03-03
-showTableOfContents: true
+showAuthor: false
+showZenMode: false
+layoutBackgroundHeaderSpace: false
+showDate: false
+showReadingTime: false
+showWordCount: false
+showPagination: false
+showTableOfContents: false
 ---
 
-## 👋 简介 | Introduction
+{{< author-bio profile >}}
 
-你好，我是 **Ethan Yin**。
+我从 Java 后端开发做起，做过微服务架构设计、分布式系统和并发处理。现在做自动化立库，我关心的是一个需要三个团队一起回答的问题：系统显示任务完成时，现场究竟发生了什么？
 
-我是一名 Java 后端开发工程师，专注于构建高可用、可扩展的后端服务与系统架构。我相信优秀的代码不仅在于实现功能，更在于通过合理的领域建模和清晰的架构设计，解决复杂的业务挑战并降低长期的维护成本。
+## 代表文章
 
-除了日常的业务迭代与技术攻坚，我同样关注技术团队的工程文化建设与知识沉淀。
+我在[智能物流](/smart-logistics/)里讨论仓库里的控制与交接，在 [AI 工程](/ai/)里记录如何设计、评估和约束智能体。
 
----
-
-## 💻 核心能力 | Core Competencies
-
-* **后端架构与开发：** 深耕 Java 生态，熟悉复杂业务场景下的微服务架构设计、分布式系统与并发处理。
-* **工程化与效能：** 致力于优化开发工作流，具备扎实的容器化部署与系统运维基础，推动技术团队规范化落地。
-* **跨部门协同与领导力：** 具备优秀的项目统筹与沟通能力。曾作为核心负责人员，主导策划并落地了超过 200 人规模的部门年会，负责从流程设计、物料统筹到现场执行的全链路交付。
-
----
-
-## 🛠️ 数字资产与沉淀 | Knowledge Base
-
-比起碎片化的输出，我更倾向于系统性的知识构建：
-
-* **[技术与架构思考](/tags/architecture/)**：记录在实际业务中遇到的线上问题排查记录、高并发场景下的 Trade-off 分析，以及底层技术原理的拆解。
-* **[个人经济学知识库](/tags/economics/)**：建立结构化的知识体系，探讨关于资源配置、人力资本以及理性决策的底层逻辑与个人实践。
-* **工具与自动化**：探索并沉淀基于 n8n、Dify 等工具的工作流自动化实践。
+{{< featured >}}
 
 ---
 

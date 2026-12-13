@@ -1,0 +1,7 @@
+{{- $author := site.Params.author -}}
+{{- if eq (.Get 0) "profile" -}}
+  <p id="person">你好，我是{{ $author.name }}，现任{{ $author.headline }}，{{ $author.bio }}</p>
+  <p lang="en">{{ $author.introduction }}</p>
+{{- else -}}
+  {{- $author.bio -}}
+{{- end -}}

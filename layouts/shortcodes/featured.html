@@ -1,0 +1,8 @@
+<ul class="featured">
+  {{ range partial "featured.html" .Page }}
+    <li><strong>{{ .question }}</strong><br>
+      <a href="{{ .url }}">{{ .page.Title }}</a>
+      <p>{{ partial "excerpt.html" .page }}</p>
+    </li>
+  {{ end }}
+</ul>

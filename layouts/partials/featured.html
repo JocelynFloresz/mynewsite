@@ -1,0 +1,13 @@
+{{- $passages := slice -}}
+{{- range hugo.Data.featured.passages -}}
+  {{- $selection := . -}}
+  {{- with partial "public-post.html" .page -}}
+    {{- if not (in .Fragments.Identifiers $selection.fragment) -}}
+      {{- errorf "代表文章缺少标题锚点：%s#%s" $selection.page $selection.fragment -}}
+    {{- else -}}
+      {{- $passages = $passages | append (dict "page" . "question" $selection.question
+        "url" (printf "%s#%s" .Permalink $selection.fragment)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $passages -}}

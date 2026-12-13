@@ -1,0 +1,2 @@
+{{- return (and (not .Params.excludeFromSearch) (not .Sitemap.Disable)
+    (not (in (lower (default "" .Params.robots)) "noindex"))) -}}

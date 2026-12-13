@@ -1,0 +1,20 @@
+nav:
+  main_menu: "主菜单"
+  mobile_menu: "移动端菜单"
+  close_menu: "关闭菜单"
+  footer_menu: "页脚菜单"
+  toggle_submenu: "展开或收起子菜单"
+
+error:
+  404_home: "返回首页"
+
+discovery:
+  profile: "作者"
+  selections: "代表文章与原文段落"
+  topics: "按主题浏览"
+  articles: "站点地图"
+  taxonomy: "按 {{ .Title }} 浏览博客文章与记录。"
+  term: "浏览与「{{ .Title }}」相关的文章与记录。"
+
+term:
+  no_articles: "暂无公开文章。"
