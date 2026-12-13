@@ -21,6 +21,7 @@ hugo --minify --printPathWarnings --printI18nWarnings --destination "$out"
 
 - 本地和本地静态预览使用 .tool-versions 中的 Hugo 0.172.2，Blowfish v3.12.0（2b037100394188a25e1ef011f02f0c4e5ad7a591）。变更前构建成功，105 页、43 个别名，无路径或翻译告警。主题声明的版本区间为 0.168.0 至 0.171.0，构建提示版本超出范围以及 head.html 使用已弃用的 .Params.Description。
 - 上次成功部署为 main 的 c2e8487，子模块 d0a1a5b。通过 GitHub 的 Cloudflare Pages 检查定位[预览](https://03e11298.mynewsite-ins.pages.dev/)，预览和[生产首页](https://ethanyin.cn/)的 generator 都是 Hugo 0.152.2。仓库和公开的部署检查未显示托管端的构建命令，不能由版本号反推。发布前需核对新预览的实际输出。
+- 本次 [Cloudflare Pages 预览](https://077dab03.mynewsite-ins.pages.dev/) 对应 f93afa3，generator 为 Hugo 0.172.2。20 个地址实测均返回 200。使用 `hugo --destination "$out"` 能逐字节复现预览的 index.xml、index.json 与 llms.txt。启用压缩时，RSS 中 Judge 文章标题末尾的一个空格会被移除。另用主题声明范围内的 Hugo 0.170.1 进行压缩构建，生成目录检查也通过。预览域名带有禁止索引的响应头，需另查生产域名。
 
 ## 发布验收与恢复
 
