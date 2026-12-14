@@ -8,6 +8,14 @@
 
 在 data/featured.toml 添加一组 passages。用 page 填写 Hugo 内容路径，fragment 填写目标小节渲染后的唯一 id（不含井号），question 写读者能从该段原文得到答案的问题。只选公开技术文章，确认无脚本时仍能读到依据和适用条件。在检查器的 check_passages 中增加关键证据断言。不要把原文标题和摘要复制进配置。运行 `uv run scripts/test_discovery.py` 核对缺失锚点及文章转为草稿时能否阻止构建。
 
+## 供 Agent 读取的正文
+
+访问 `/llms.txt` 可以找到作者、代表段落和技术文章的 Markdown 版本。每篇公开技术文章在 HTML 页头通过 `rel="alternate" type="text/markdown"` 指向同目录的 `index.md`。例如，`/ai/harness-engineering/index.md` 包含署名、原文链接和正文。引用具体论点时，请链接到 HTML 原文及对应小节。
+
+Hugo 用 `layouts/partials/article-markdown.html` 从已渲染的正文生成文件。代码、表格和图示的文本随文章更新，依赖 JavaScript 的图表请看原文。部署时使用空输出目录，避免旧文章下线后残留 Markdown。Cloudflare Pages 通过 `static/_headers` 给 Markdown 设置媒体类型和指向原文的 HTTP 规范链接。这个方案使用静态文件，不需要 Worker 或 AI Search。向 HTML 地址发送 `Accept: text/markdown` 仍会得到 HTML。
+
+`static/robots.txt` 声明允许搜索和 AI 实时读取，保留已有的 GPTBot 和 Google-Extended 规则。发布后检查线上 robots.txt 是否出现额外规则，按 `/llms.txt` 逐个读取 Markdown，确认响应为 200、媒体类型为 `text/markdown`，并核对 `Link` 响应头中的原文地址。本地 Hugo 不处理 Pages 的响应头配置。
+
 ## 构建基线（2026-12-13）
 
 从站点根目录运行，在空目录核对生产输出，避免复用 public 中已下线的页面。

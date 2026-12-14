@@ -1,0 +1,11 @@
+{{- /* 只为公开技术文章生成正文，保留 HTML 原文作为引用地址。 */ -}}
+{{- if or (ne (partial "page-type.html" .) "BlogPosting") (not (in site.RegularPages .)) -}}
+  {{- return "" -}}
+{{- end -}}
+{{- /* 去掉 Blowfish 标题旁的 # 按钮，避免每一节都带着无法在 Markdown 中定位的链接。 */ -}}
+{{- $body := .Content | replaceRE `<a [^>]*href="#[^"]*"[^>]*>#</a>` "" | transform.HTMLToMarkdown -}}
+{{- $text := printf "# %s\n\n[%s](%s) · %s · [%s](%s)\n\n%s\n"
+    (strings.TrimSpace .Title) site.Params.author.name (site.GetPage "/intro").Permalink
+    (.PublishDate.Format "2006-01-02") (i18n "discovery.original") .Permalink $body -}}
+{{- $path := path.Join (urls.Parse .RelPermalink).Path "index.md" -}}
+{{- return (resources.FromString $path $text) -}}

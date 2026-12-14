@@ -305,25 +305,55 @@ def check_guide(out, pages):
         expected.add(unquote(link["href"]))
         if link.text not in guide or link.parent.p.get_text(strip=True) not in guide:
             yield f"指南和作者页推荐内容不符 {link.text}"
-    if set(targets) != expected:
-        yield f"指南链接不符 {expected.symmetric_difference(targets)}"
+    articles = {path_of(url): url for url in sitemap_urls(out) if is_post(path_of(url))}
+    expected.update(url + "index.md" for url in articles.values())
+    if set(targets) != expected or len(targets) != len(expected):
+        yield f"指南链接重复或不符 {expected.symmetric_difference(targets)}"
+    files = set(out.rglob("index.md"))
+    if files != {out / path.lstrip("/") / "index.md" for path in articles}:
+        yield "Markdown 文件与公开文章不一致"
     for path, page in pages.items():
         if path in ("/", PROFILE) or is_post(path):
             if not page.select_one('link[rel=describedby][href="/llms.txt"]'):
                 yield f"{path} 未指向指南"
+        alternates = [link["href"] for link in page.select('link[rel~=alternate][type="text/markdown"]')]
+        if path not in articles:
+            if alternates:
+                yield f"{path} 不应提供 Markdown"
+            continue
+        url = articles[path]
+        if alternates != [urlsplit(url).path + "index.md"]:
+            yield f"{path} 缺少正确的 Markdown 链接"
+        file = out / path.lstrip("/") / "index.md"
+        if file not in files:
+            continue
+        parts = file.read_text(encoding="utf-8").split("\n\n", 2)
+        if len(parts) != 3:
+            yield f"{path} Markdown 缺少标题、署名或正文"
+            continue
+        title, byline, body = parts
+        if (title != "# " + page.h1.get_text(strip=True)
+                or f"[{AUTHOR['name']}]({ORIGIN + PROFILE})" not in byline or f"]({url})" not in byline):
+            yield f"{path} Markdown 标题、署名或原文链接错误"
+        if not body.strip() or any(token in body for token in ("{{<", "{{%", "<script", "[#](#")):
+            yield f"{path} Markdown 正文缺失或含模板残留"
 
 
 def check_crawl(out, pages):
     robots = (out / "robots.txt").read_text()
     if robots != (ROOT / "static/robots.txt").read_text() or len(list(out.rglob("robots.txt"))) != 1:
         yield "robots.txt 应只有一个来源"
+    if "Content-Signal: search=yes, ai-input=yes" not in robots.splitlines():
+        yield "robots.txt 未声明允许搜索和 AI 实时读取"
     policy = RobotFileParser()
     policy.parse(robots.splitlines())
     if policy.site_maps() != [ORIGIN + "/sitemap.xml"]:
         yield "站点地图声明缺失或重复"
     locations = sitemap_urls(out)
-    for bot in ("Googlebot", "OAI-SearchBot", "GPTBot", "Google-Extended"):
-        for url in [*locations, ORIGIN + "/sitemap.xml", ORIGIN + DEMO, ORIGIN + "/llms.txt"]:
+    markdown = [url + "index.md" for url in locations if is_post(path_of(url))]
+    for bot in ("Googlebot", "bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot",
+                "Claude-User", "PerplexityBot", "Perplexity-User", "GPTBot", "Google-Extended"):
+        for url in [*locations, *markdown, ORIGIN + "/sitemap.xml", ORIGIN + DEMO, ORIGIN + "/llms.txt"]:
             if not policy.can_fetch(bot, url):
                 yield f"{bot} 被禁止访问 {url}"
     for path in ("/", PROFILE, *SECTIONS):

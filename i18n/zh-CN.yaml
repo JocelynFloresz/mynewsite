@@ -11,6 +11,8 @@ error:
 discovery:
   profile: "作者"
   selections: "代表文章与原文段落"
+  markdown: "技术文章全文（Markdown）"
+  original: "原文"
   topics: "按主题浏览"
   articles: "站点地图"
   taxonomy: "按 {{ .Title }} 浏览博客文章与记录。"

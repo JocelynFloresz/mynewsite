@@ -21,3 +21,12 @@
 {{- end }}
 {{- end }}
 - [{{ i18n "discovery.articles" }}]({{ "sitemap.xml" | absURL }})
+
+## {{ i18n "discovery.markdown" }}
+
+{{ range site.RegularPages -}}
+{{- $page := . -}}
+{{- with partialCached "article-markdown.html" . .RelPermalink -}}
+- [{{ strings.TrimSpace $page.Title }}]({{ .Permalink }})
+{{ end -}}
+{{- end -}}

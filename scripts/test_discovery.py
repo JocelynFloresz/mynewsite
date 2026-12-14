@@ -58,6 +58,24 @@ class DiscoveryTest(unittest.TestCase):
         source.write_text(source.read_text().replace("draft: false", "draft: true"))
         self.build(error="引用的文章未公开或已排除：/ai/harness-engineering")
 
+    def test_article_markdown(self):
+        self.build()
+        pages = read_pages(self.out)
+        self.assertEqual(list(check_guide(self.out, pages)), [])
+        warehouse = self.out / "smart-logistics/wms-to-actuators-boundaries/index.md"
+        text = warehouse.read_text()
+        for term in ("通用假设，不对应真实客户或项目", "Accepted", "不表示动作开始",
+                     "不自动等于库存业务完成", "https://help.sap.com/"):
+            self.assertIn(term, text)
+        harness = (self.out / "ai/harness-engineering/index.md").read_text()
+        for term in ("工具编排", "护栏", "上下文管理", "熵对抗", "可观测性与反馈回路"):
+            self.assertIn(term, harness)
+        self.assertNotIn("new Chart(", harness)
+        judge = (self.out / "ai/llm-as-a-judge/index.md").read_text()
+        self.assertIn("```python\nimport dspy", judge)
+        warehouse.write_text(text.replace("](https://ethanyin.cn/intro/)", ""))
+        self.assertIn("署名", " ".join(check_guide(self.out, pages)))
+
     def test_exclusions(self):
         exclusions = {
             "draft": "draft: true",
@@ -65,11 +83,15 @@ class DiscoveryTest(unittest.TestCase):
             "expired": "expiryDate: 2025-02-01",
             "excluded": "excludeFromSearch: true",
             "robots": "robots: noindex",
+            "sitemap": "sitemap:\n  disable: true",
         }
         for key, flag in exclusions.items():
             (self.site / f"content/ai/test-{key}.md").write_text(
                 f"---\ntitle: 标题校验{key}\ndate: 2025-01-01\ndescription: 摘要校验{key}\n{flag}\n---\n测试。")
         self.build()
+        for key in exclusions:
+            self.assertFalse((self.out / f"ai/test-{key}/index.md").exists())
+        self.assertFalse((self.out / "blog/posts/测试/index.md").exists())
         files = [*self.out.rglob("*.xml"), self.out / "index.json", self.out / "llms.txt"]
         for file in files:
             data = unquote(file.read_text())
